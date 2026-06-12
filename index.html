@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para o Amor da Minha Vida ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    overflow:hidden;
+    background:linear-gradient(to bottom,#000428,#004e92);
+    height:100vh;
+}
+
+.container{
+    position:relative;
+    z-index:10;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+h1{
+    font-size:3rem;
+    margin-bottom:20px;
+}
+
+p{
+    font-size:1.3rem;
+    max-width:700px;
+    margin-bottom:20px;
+}
+
+button{
+    padding:15px 30px;
+    font-size:1.2rem;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    margin:10px;
+    transition:.3s;
+}
+
+#sim{
+    background:#ff4d6d;
+    color:white;
+}
+
+#sim:hover{
+    transform:scale(1.05);
+}
+
+#nao{
+    background:white;
+    color:black;
+    position:absolute;
+}
+
+.star{
+    position:absolute;
+    background:white;
+    border-radius:50%;
+    animation:piscar 2s infinite;
+}
+
+@keyframes piscar{
+    0%,100%{opacity:.2;}
+    50%{opacity:1;}
+}
+
+.heart{
+    position:absolute;
+    top:-50px;
+    animation:cair linear forwards;
+}
+
+@keyframes cair{
+    from{transform:translateY(-50px);}
+    to{transform:translateY(110vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>✨ Em um universo infinito ✨</h1>
+
+<p>
+Entre bilhões de estrelas, planetas e possibilidades,
+eu tive a sorte de encontrar você. ❤️
+</p>
+
+<h2 style="margin-bottom:25px;">
+Você aceita continuar sendo o amor da minha vida?
+</h2>
+
+<div>
+<button id="sim">SIM ❤️</button>
+<button id="nao">NÃO 💔</button>
+</div>
+
+</div>
+
+<script>
+
+/* 🌌 ESTRELAS */
+for(let i=0;i<250;i++){
+    const star=document.createElement("div");
+    star.classList.add("star");
+
+    const size=Math.random()*3+1;
+
+    star.style.width=size+"px";
+    star.style.height=size+"px";
+
+    star.style.left=Math.random()*window.innerWidth+"px";
+    star.style.top=Math.random()*window.innerHeight+"px";
+
+    star.style.animationDelay=Math.random()*2+"s";
+
+    document.body.appendChild(star);
+}
+
+/* 💔 BOTÃO NÃO FOGE */
+const nao=document.getElementById("nao");
+
+nao.addEventListener("mouseover",()=>{
+    const x=Math.random()*(window.innerWidth-150);
+    const y=Math.random()*(window.innerHeight-100);
+
+    nao.style.left=x+"px";
+    nao.style.top=y+"px";
+});
+
+/* ❤️ BOTÃO SIM */
+document.getElementById("sim").addEventListener("click",()=>{
+
+document.body.innerHTML=`
+
+<style>
+
+/* 🎬 FUNDO CINEMA */
+body{
+    margin:0;
+    overflow:hidden;
+    background:linear-gradient(-45deg,#ff4d6d,#ff758c,#ff7eb3,#ff4d6d);
+    background-size:400% 400%;
+    animation:gradient 8s ease infinite;
+    font-family:Arial;
+    color:white;
+}
+
+@keyframes gradient{
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+}
+
+/* 💖 CORAÇÃO FUNDO */
+.heart-bg{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    font-size:300px;
+    opacity:0.08;
+    animation:pulse 2s infinite;
+    pointer-events:none;
+}
+
+@keyframes pulse{
+    0%,100%{transform:translate(-50%,-50%) scale(1);}
+    50%{transform:translate(-50%,-50%) scale(1.2);}
+}
+
+/* 🎬 CONTEÚDO */
+.final{
+    position:relative;
+    z-index:10;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+/* ✍️ TEXTO */
+#texto{
+    max-width:700px;
+    white-space:pre-line;
+    font-size:1.2rem;
+    margin-top:20px;
+    line-height:1.6;
+}
+
+/* 🎵 SPOTIFY NOVO */
+iframe{
+    margin-top:25px;
+    border-radius:15px;
+    box-shadow:0 0 25px rgba(255,255,255,0.3);
+}
+
+.particle{
+    position:absolute;
+    background:white;
+    border-radius:50%;
+    opacity:0.6;
+    animation:float 6s linear forwards;
+}
+
+@keyframes float{
+    from{transform:translateY(0);}
+    to{transform:translateY(-120vh);}
+}
+
+</style>
+
+<div class="heart-bg">❤️</div>
+
+<div class="final">
+
+<h1>❤️ EU TE AMO ❤️</h1>
+
+<h2>Você é tudo pra mim.</h2>
+
+<div id="texto"></div>
+
+<!-- 🎵 SPOTIFY NOVO AQUI -->
+<iframe
+data-testid="embed-iframe"
+style="border-radius:12px"
+src="https://open.spotify.com/embed/track/4SpqtLElDsO6KGbd4ub96Z?utm_source=generator&si=ea7980b388594b3a"
+width="100%"
+height="352"
+frameborder="0"
+allowfullscreen
+allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+loading="lazy">
+</iframe>
+
+<h3 style="margin-top:20px;">Feliz Dia dos Namorados 🌹</h3>
+
+<h2>Te vivo ❤️</h2>
+
+</div>
+`;
+
+const msg = `Você é a melhor coisa que já aconteceu na minha vida.
+Entre bilhões de pessoas no mundo, meu lugar favorito continua sendo ao seu lado.
+
+Obrigado por cada sorriso, cada abraço e cada momento.
+Eu escolheria você mil vezes em cada universo que existir. ❤️`;
+
+let i = 0;
+
+function escrever(){
+    const el=document.getElementById("texto");
+    if(!el) return;
+
+    if(i < msg.length){
+        el.innerHTML += msg.charAt(i);
+        i++;
+        setTimeout(escrever, 40);
+    }
+}
+
+setTimeout(escrever, 800);
+
+/* ❤️ corações */
+setInterval(()=>{
+    const c=document.createElement("div");
+    c.innerHTML="❤️";
+    c.style.position="fixed";
+    c.style.left=Math.random()*window.innerWidth+"px";
+    c.style.top="-20px";
+    c.style.fontSize="20px";
+    c.style.animation="cair 4s linear forwards";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),4000);
+},120);
+
+/* ✨ partículas */
+setInterval(()=>{
+    const p=document.createElement("div");
+    p.classList.add("particle");
+    p.style.left=Math.random()*window.innerWidth+"px";
+    p.style.width=p.style.height=(Math.random()*4+2)+"px";
+    p.style.top="100vh";
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(),6000);
+},120);
+
+});
+
+/* 💔 NÃO */
+nao.addEventListener("click",()=>{
+    alert("Resposta errada 😢 tenta de novo ❤️");
+});
+
+</script>
+
+</body>
+</html>
